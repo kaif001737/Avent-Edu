@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — Web & App Development Using Gen AI | Aventro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="payment-page">
+
+  <header class="payment-header">
+    <div class="container payment-header-inner">
+      <a href="index.html" class="payment-back interactive">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12 4l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back to home
+      </a>
+      <a href="index.html" class="payment-brand interactive">
+        <img src="Logo-removebg-preview.png" alt="Aventro Edu Tech" height="48" />
+      </a>
+    </div>
+  </header>
+
+  <main class="payment-main">
+    <div class="container payment-container">
+
+      <div class="payment-hero reveal">
+        <div class="section-eyebrow">Secure registration</div>
+        <h1 id="payment-course-title" class="payment-title">Web &amp; App Development Using Gen AI</h1>
+        <p class="payment-subtitle">Complete your UPI payment, upload proof, and join the AI Course community on WhatsApp.</p>
+      </div>
+
+      <!-- Progress steps -->
+      <ol class="payment-steps reveal" aria-label="Registration progress">
+        <li class="payment-step is-active" data-step="1">
+          <span class="payment-step-num">1</span>
+          <span class="payment-step-label">Pay via UPI</span>
+        </li>
+        <li class="payment-step" data-step="2">
+          <span class="payment-step-num">2</span>
+          <span class="payment-step-label">Upload proof</span>
+        </li>
+        <li class="payment-step" data-step="3">
+          <span class="payment-step-num">3</span>
+          <span class="payment-step-label">Join WhatsApp</span>
+        </li>
+      </ol>
+
+      <div class="payment-layout reveal">
+
+        <!-- Step 1 & 2: Pay + Upload -->
+        <div id="payment-flow" class="payment-flow">
+          <div class="payment-card payment-card--qr">
+            <h2 class="payment-card-title">
+              <svg class="payment-card-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8"/><path d="M14 14h3v3h-3v-3zm4 0h3v3h-3v-3zm-4 4h3v3h-3v-3zm4 0h3v3h-3v-3z" fill="currentColor"/></svg>
+              Scan to pay
+            </h2>
+            <p class="payment-card-desc">Open Google Pay, PhonePe, Paytm, or any UPI app and scan the QR code below.</p>
+            <figure class="payment-qr-wrap">
+              <img src="QR.png" alt="UPI payment QR code for course registration" class="payment-qr-img" width="320" height="320" />
+            </figure>
+            <div class="payment-upi">
+              <span class="payment-upi-label">UPI ID</span>
+              <div class="payment-upi-row">
+                <code id="upi-id" class="payment-upi-id">gayathriharinik@okhdfcbank</code>
+                <button type="button" id="copy-upi" class="payment-copy-btn interactive" aria-label="Copy UPI ID">Copy</button>
+              </div>
+              <p id="copy-upi-status" class="payment-copy-status" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="payment-card payment-card--upload">
+            <h2 class="payment-card-title">
+              <svg class="payment-card-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m0 0l-4 4m4-4l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              Upload payment proof
+            </h2>
+            <p class="payment-card-desc">After payment, upload a screenshot of your transaction (PNG, JPG, or WEBP, max 5 MB).</p>
+
+            <form id="payment-proof-form" class="payment-upload-form" novalidate>
+              <label class="payment-dropzone interactive" id="payment-dropzone" for="payment-file">
+                <input type="file" id="payment-file" name="payment_proof" accept="image/png,image/jpeg,image/jpg,image/webp" hidden required />
+                <span class="payment-dropzone-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none"><rect x="6" y="10" width="36" height="28" rx="4" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="22" r="4" stroke="currentColor" stroke-width="2"/><path d="M6 32l10-10 8 6 12-14 6 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="payment-dropzone-text" id="dropzone-text">Drag &amp; drop your screenshot here</span>
+                <span class="payment-dropzone-hint">or click to browse</span>
+              </label>
+
+              <div id="payment-preview" class="payment-preview" hidden>
+                <img id="payment-preview-img" src="" alt="Payment screenshot preview" />
+                <button type="button" id="payment-preview-remove" class="payment-preview-remove interactive">Remove</button>
+              </div>
+
+              <label class="payment-field">
+                <span class="payment-field-label">Your name (optional)</span>
+                <input type="text" id="payer-name" name="payer_name" class="payment-input interactive" placeholder="As on payment receipt" autocomplete="name" />
+              </label>
+
+              <button type="submit" id="payment-submit" class="btn btn-primary payment-submit interactive" disabled>
+                Confirm &amp; get WhatsApp access
+              </button>
+              <p id="payment-form-status" class="payment-form-status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+
+        <!-- Step 3: Success + WhatsApp -->
+        <div id="payment-success" class="payment-success" hidden>
+          <div class="payment-success-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M8 12l3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h2 class="payment-success-title">Payment received!</h2>
+          <p id="payment-success-desc" class="payment-success-desc">Thank you for registering. Join the <strong>AI COURSE</strong> WhatsApp group to access live sessions, resources, and community support.</p>
+
+          <div class="payment-whatsapp-card">
+            <figure class="payment-whatsapp-qr">
+              <img src="Whats.png" alt="AI Course WhatsApp group QR code" width="280" height="280" />
+            </figure>
+            <div class="payment-whatsapp-actions">
+              <a
+                href="https://chat.whatsapp.com/FWhxHvExp8oAETqsGIFtb5?s=cl&amp;p=a&amp;mlu=2&amp;amv=3"
+                class="btn btn-whatsapp interactive"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Join AI Course on WhatsApp
+              </a>
+              <p class="payment-whatsapp-hint">Scan the QR with your phone camera, or tap the button to open WhatsApp directly.</p>
+            </div>
+          </div>
+
+          <a href="index.html" class="payment-success-home interactive">Return to homepage</a>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="payment-footer">
+    <div class="container">
+      <p>© 2025 Aventro Educational Tech Solutions. Secure registration portal.</p>
+    </div>
+  </footer>
+
+  <script src="payment.js"></script>
+</body>
+</html>
